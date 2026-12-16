@@ -14,11 +14,17 @@ It follows the five opportunities from our proto-journey:
 
 | Journey opportunity | Screen in the prototype |
 | --- | --- |
-| Know what has Pfand before it reaches the bin | **Does it have Pfand?** (simulated bottle scan) and **Pfand in 30 seconds** |
-| Find a return point with confidence | **Where can I return?** |
-| Understand and recover from a rejection | **Bottle came back out** |
+| Know what has Pfand before it reaches the bin | **Does it have Pfand?** (camera view, simulated recognition) and **Pfand in 30 seconds** |
+| Find a return point with confidence | After a scan: nearest machines that take this item. **Where can I return?** with map and filter by bottle type |
+| Understand and recover from a rejection | **Bottle came back out**, with the most likely reason for the scanned item first |
 | Finish the task in your own language | Language choice (EN, DE, ES, 中文) and **Read aloud** |
 | Keep the value of the bon | **Receipt or donate?** |
+
+## Three ways to find Pfand Angel
+
+1. **Sticker** next to the bottle opening (shown on the start page).
+2. **Machine display** (`display.html`): the machine shows the code on its own screen, in an idle state and after a bottle was rejected.
+3. **Cardboard standee** (`standee.html`): our mascot Pfandi holds the code up next to the machine. A1 portrait, printable.
 
 ## Try it
 
@@ -27,15 +33,16 @@ Open `index.html` in any browser, or use the GitHub Pages link from the reposito
 Test tasks:
 1. Switch the page to a language you prefer.
 2. Find out if a juice carton has Pfand.
-3. A bottle came back out of the machine. What can you do?
-4. Where can you use your receipt, and for how long?
+3. Scan a glass beer bottle. Which machine nearby takes it?
+4. A bottle came back out of the machine. What can you do?
+5. Where can you use your receipt, and for how long?
 
 ## Limits of this prototype
 
-- The bottle scan is simulated with six example items; there is no real camera or AI recognition.
-- The store list is a small sample near TH Rosenheim.
+- The camera opens, but recognition is simulated (Wizard of Oz): the tester taps the item they hold. There is no real AI recognition.
+- The store list is a sample of four stores near TH Rosenheim. What the Lidl in Pichlmayrstraße accepts comes from our visit; the other stores are assumed. Distances are straight-line from TH Rosenheim.
 - Deposit amounts and receipt rules follow German consumer advice (Verbraucherzentrale). Machine details differ by store.
 
 ## Tech
 
-One self-contained HTML file with no build step. It includes [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 (MIT) for the QR code and uses the browser's speech synthesis for Read aloud.
+Plain HTML files with no build step. `qrcode.js` is [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 1.4.4 (MIT), used for the QR codes and uses the browser's speech synthesis for Read aloud.

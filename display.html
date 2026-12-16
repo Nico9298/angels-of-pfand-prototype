@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pfand Angel machine display</title>
+<meta name="claude:search" content="Mock-up of the touchscreen on a bottle deposit machine that shows a QR code to the Pfand Angel help page in several languages. Two states, idle and bottle rejected, can be switched with buttons. Part of a student HCI prototype.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:#12355b;--sun:#ffd23f;--no:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:#fff;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--sun)}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px}
+h1{font-size:40px;line-height:1.05;margin:0 0 8px}
+.lead{color:#d6e4f2;max-width:70ch;margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:inherit;border:2px solid #4f7aa6;background:none;color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.tabs button.on{background:var(--sun);border-color:var(--sun);color:#14212e;font-weight:700}
+.bezel{background:#2a3b4d;border-radius:28px;padding:34px;max-width:920px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.lcd{aspect-ratio:16/10;background:#fff;color:#14212e;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.l{padding:6% 5%;display:flex;flex-direction:column;justify-content:center;gap:4%}
+.band{font-size:clamp(14px,2vw,20px);font-weight:700;color:#14212e;background:var(--sun);align-self:flex-start;border-radius:8px;padding:2px 12px}
+.big{font-size:clamp(28px,5.4vw,56px);line-height:1.05;font-weight:700;min-height:2.2em;transition:opacity .4s}
+.sub{font-size:clamp(14px,2vw,22px);color:#3c4b5a}
+.langs{display:flex;gap:6px;flex-wrap:wrap}.langs span{border:2px solid #dfe5ec;border-radius:8px;padding:2px 10px;font-size:clamp(12px,1.6vw,16px)}
+.r{background:#f2f6fa;display:grid;place-items:center;padding:6%}
+.r svg{width:100%;max-width:300px;background:#fff;padding:12px;border-radius:12px}
+.r small{display:block;text-align:center;color:#3c4b5a;font-size:clamp(12px,1.5vw,15px);margin-top:8px}
+.rej .l{background:#fff4f3}.rej .band{background:var(--no);color:#fff}
+.note{color:#a9c3dc;font-size:14px;margin-top:18px;max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p><a href="index.html">← Back to the prototype</a></p>
+<h1>Way 2: on the machine display</h1>
+<p class="lead">Instead of a sticker, the machine shows the Pfand Angel code on its own screen. When nobody uses it, the screen invites newcomers in several languages. When a bottle is rejected, the screen points to the reason and where to take it.</p>
+<div class="tabs"><button data-s="idle" class="on">Idle screen</button><button data-s="rej">Bottle rejected</button></div>
+<div class="bezel"><div class="lcd" id="lcd">
+<div class="l"><span class="band" id="band"></span><div class="big" id="big"></div><div class="sub" id="sub"></div><div class="langs"><span>English</span><span>Deutsch</span><span>Español</span><span>中文</span></div></div>
+<div class="r"><div><svg id="qr" viewBox="0 0 10 10" aria-label="QR code to the Pfand Angel help page"></svg><small id="cap"></small></div></div>
+</div></div>
+<p class="note">Mock-up for the prototype. We cannot change software on real machines, so this shows how the screen could look. The QR code opens the prototype.</p>
+</div>
+<script src="qrcode.js"></script>
+<script>
+{
+const S={
+ idle:{band:"Pfand Angel",lines:[["New to Pfand?","Scan for help in your language"],["Neu beim Pfand?","Scanne für Hilfe in deiner Sprache"],["¿Nuevo con el Pfand?","Escanea para ayuda en tu idioma"],["第一次退瓶？","扫码获取母语帮助"]],cap:"Scan with your phone camera · no app"},
+ rej:{band:"Not accepted",lines:[["This bottle came back.","Scan to see why and where to take it"],["Diese Flasche kam zurück.","Scanne: warum und wohin damit"],["Esta botella salió otra vez.","Escanea: por qué y dónde llevarla"],["这个瓶子被退回了。","扫码查看原因和去处"]],cap:"Please take the bottle with you"}};
+let s='idle',i=0;
+const $=id=>document.getElementById(id);
+function show(){const d=S[s],l=d.lines[i%d.lines.length];$('band').textContent=d.band;$('big').textContent=l[0];$('sub').textContent=l[1];$('cap').textContent=d.cap;$('lcd').className='lcd'+(s==='rej'?' rej':'');}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{s=b.dataset.s;i=0;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));show();}));
+setInterval(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;i++;show();},2800);
+show();
+try{const q=qrcode(0,'M');q.addData(new URL('index.html',location.href).href);q.make();const n=q.getModuleCount();let r='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`<rect x="${x}" y="${y}" width="1.05" height="1.05"/>`;const e=$('qr');e.setAttribute('viewBox',`0 0 ${n} ${n}`);e.innerHTML=`<g fill="#14212e">${r}</g>`;}catch(e){}
+}
+</script>
+</body>
+</html>
