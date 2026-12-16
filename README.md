@@ -1,5 +1,7 @@
 # Pfand Angel – HCI prototype
 
+**Live prototype:** https://raw.githack.com/Nico9298/angels-of-pfand-prototype/main/index.html
+
 Team **Angels of Pfand** (Daniela, Natalia, Nico) · Human-Computer Interaction, TH Rosenheim · WS 2026/27
 
 ## Idea
@@ -28,7 +30,7 @@ It follows the five opportunities from our proto-journey:
 
 ## Try it
 
-Open `index.html` in any browser, or use the GitHub Pages link from the repository description. The left side explains the concept. The right side shows the phone view. Click the yellow sticker on the machine to start, or scan the QR code with your phone.
+Open `index.html` in any browser, or use the live link at the top. The left side explains the concept. The right side shows the phone view. Click the yellow sticker on the machine to start, or scan the QR code with your phone.
 
 Test tasks:
 1. Switch the page to a language you prefer.
