@@ -40,6 +40,10 @@ Test tasks:
 5. A bottle came back out of the machine. What can you do?
 6. Where can you use your receipt, and for how long?
 
+## User test
+
+`test.html` holds a short test plan in English and a survey form for the note taker: five think-aloud tasks with success, time and the Single Ease Question (SEQ), then UMUX-Lite, two questions on language and voice, the preferred way to ask and two open questions. Results are summarised on the page and can be exported as CSV. Answers stay in the browser of the device you use until you export them.
+
 ## Limits of this prototype
 
 - The camera opens, but recognition is simulated (Wizard of Oz): the tester taps the item they hold. There is no real AI recognition.

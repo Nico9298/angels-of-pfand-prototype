@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pfand Angel user test</title>
+<meta name="claude:search" content="User test plan and survey form for the Pfand Angel prototype. A facilitator runs five think-aloud tasks with international students, records success, time and ease per task, then asks short post-test questions. Results are summarised on the page and can be exported as CSV.">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sea:#12355b;--sea2:#1d4b7a;--sun:#ffd23f;--ink:#14212e;--soft:#5b6875;--line:#dfe5ec;--tint:#f2f6fa;--ok:#17703d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a{color:var(--sea2)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--sea);color:#fff}
+.in{max-width:980px;margin:0 auto;padding:28px 20px}
+.hero h1{font-size:44px;line-height:1.05;margin:6px 0 10px}
+.hero p{color:#d6e4f2;max-width:66ch;margin:0}
+.hero a{color:var(--sun)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.facts div{background:var(--sea2);border-radius:14px;padding:12px 14px;font-size:15px;color:#d6e4f2}
+.facts b{display:block;color:#fff;font-size:22px}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hero h1{font-size:34px}}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;max-width:980px;margin:0 auto}
+nav a{flex:none;border:2px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px}
+h2{font-size:30px;line-height:1.1;margin:28px 0 8px}
+h3{font-size:20px;margin:0 0 4px}
+.lead{color:var(--soft);margin:0 0 14px;max-width:70ch}
+ol.steps{padding-left:22px;margin:0}ol.steps li{margin:6px 0}
+.box{background:var(--tint);border-radius:16px;padding:16px 18px;margin:10px 0}
+.say{border-left:0;background:#fff6cc;border-radius:12px;padding:10px 14px;margin:8px 0;font-style:italic}
+</style>
+
+<header class="hero"><div class="in">
+<a href="index.html">← Back to the prototype</a>
+<h1>Pfand Angel user test</h1>
+<p>A short think-aloud test with international students who are new to Pfand. We want to know if they can get help at the machine on their own, and whether asking by voice works for them.</p>
+<div class="facts"><div><b>5 to 8</b>participants</div><div><b>15 min</b>per person</div><div><b>5 tasks</b>think aloud</div><div><b>2 people</b>moderator and note taker</div></div>
+</div></header>
+<nav class="scroll"><a href="#plan">Plan</a><a href="#form">Run a session</a><a href="#results">Results</a></nav>
+
+<main class="in">
+<section id="plan">
+<h2>Test plan</h2>
+<p class="lead">Research question: Can international students who are new to Pfand find out what to do with their bottles by themselves, and do they prefer to speak, type or tap?</p>
+<div class="box">
+<h3>Setup</h3>
+<ol class="steps">
+<li><b>Participants:</b> international students who have used a Pfand machine at most twice. Mixed countries and first languages if possible.</li>
+<li><b>Device:</b> the participant's own phone (scan the QR code on the prototype page) or a test phone. Chrome, Edge or Safari; allow the microphone.</li>
+<li><b>Place:</b> a quiet room, or next to a real Pfand machine if the store allows it.</li>
+<li><b>Roles:</b> the moderator reads the tasks and stays neutral, the note taker fills in the form below.</li>
+<li><b>Wizard of Oz:</b> the bottle scan is simulated. When the camera opens, the participant taps the item they hold. Tell them this before task 3.</li>
+</ol>
+</div>
+<div class="box">
+<h3>Script</h3>
+<div class="say">"Thanks for helping us. We are testing the app, not you, so nothing you do is wrong. Please think out loud and say what you see, expect and feel. We take notes but do not record your voice or face. You can stop at any time. Is that OK for you?"</div>
+<ol class="steps">
+<li>Background questions (1 min).</li>
+<li>Five tasks (8 to 10 min). Read each task out, start the timer, do not help unless the person is stuck for more than a minute. If you help, mark "With help".</li>
+<li>After each task ask: "How easy or difficult was this task?" (1 to 7).</li>
+<li>Questions at the end (3 min). Say thank you.</li>
+</ol>
+</div>
+<div class="box">
+<h3>The five tasks</h3>
+<ol class="steps" id="tasklist"></ol>
+</div>
+</section>
+
+<style>
+form{display:grid;gap:14px}
+fieldset{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0}
+legend{font-weight:700;font-size:20px;padding:0 6px}
+.q{display:block;font-weight:700;margin:12px 0 6px}
+.hint{font-weight:400;color:var(--soft);font-size:15px}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:16px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);background:#fff}
+textarea{min-height:72px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--sea)}
+.opts label:has(input:checked){border-color:var(--sea);background:var(--tint)}
+.scale{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr)) auto;gap:6px;align-items:center}
+.scale span{font-size:14px;color:var(--soft)}
+.scale label{display:grid;place-items:center;border:2px solid var(--line);border-radius:10px;min-height:44px;cursor:pointer;font-weight:700}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){background:var(--sea);border-color:var(--sea);color:#fff}
+.scale label:has(input:focus-visible){outline:3px solid var(--sun)}
+@media(max-width:560px){.scale{grid-template-columns:repeat(7,minmax(0,1fr))}.scale span{grid-column:span 7}}
+.task h3{margin-top:4px}
+.timer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.timer output{font-variant-numeric:tabular-nums;font-size:22px;font-weight:700;min-width:80px}
+.b{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 18px;background:var(--sea);color:#fff;cursor:pointer}
+.b.alt{background:var(--tint);color:var(--ink)}
+.b.sm{min-height:44px;padding:0 14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap}
+.note{font-size:15px;color:var(--soft)}
+.ok{background:#e6f3ec;border:2px solid var(--ok);border-radius:12px;padding:10px 14px}
+</style>
+<section id="form">
+<h2>Run a session</h2>
+<p class="lead">The note taker fills this in during the session. Answers are saved only in this browser until you export them.</p>
+<form id="f" autocomplete="off">
+<fieldset><legend>Before the tasks</legend>
+<label class="q" for="pid">Participant code <span class="hint">(no names, e.g. P1)</span></label><input type="text" id="pid" name="pid" required>
+<label class="q" for="country">Country where you grew up</label><input type="text" id="country" name="country">
+<label class="q" for="lang">First language</label><input type="text" id="lang" name="lang">
+<div class="q">How long have you lived in Germany?</div><div class="opts" data-name="months" data-opts="Under 1 month|1 to 6 months|6 to 12 months|Over 1 year"></div>
+<div class="q">Your German</div><div class="opts" data-name="german" data-opts="None|Basic (A1 to A2)|Intermediate (B1 to B2)|Fluent (C1+)"></div>
+<div class="q">How often have you used a Pfand machine?</div><div class="opts" data-name="used" data-opts="Never|1 or 2 times|More often"></div>
+<div class="q">Device in this test</div><div class="opts" data-name="device" data-opts="Own phone|Test phone|Laptop"></div>
+</fieldset>
+<div id="tasks"></div>
+<fieldset><legend>After the tasks</legend>
+<p class="note" style="margin:0">1 = strongly disagree, 7 = strongly agree</p>
+<div id="post"></div>
+<div class="q">At a real machine, how would you rather get help?</div><div class="opts" data-name="pref" data-opts="Speak|Type|Tap topics|Ask a person"></div>
+<div class="q">Would you scan the sticker at a real machine?</div><div class="opts" data-name="scan" data-opts="Yes|Maybe|No"></div>
+<label class="q" for="confusing">What was the most confusing moment?</label><textarea id="confusing" name="confusing"></textarea>
+<label class="q" for="change">If you could change one thing, what would it be?</label><textarea id="change" name="change"></textarea>
+<label class="q" for="obs">Observer notes <span class="hint">(quotes, body language, workarounds)</span></label><textarea id="obs" name="obs"></textarea>
+</fieldset>
+<div class="bar"><button class="b" type="submit">Save participant</button><button class="b alt" type="reset">Clear form</button></div>
+<div id="saved" class="ok" hidden role="status"></div>
+</form>
+</section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tint)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.kpis div{background:var(--tint);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--soft)}
+.kpis b{display:block;font-size:28px;color:var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) 4em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.track{background:var(--tint);border-radius:6px;height:16px;overflow:hidden}.fill{background:var(--sea);height:100%}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) 4em}.row .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="results">
+<h2>Results</h2>
+<p class="lead" id="rlead">No sessions saved yet.</p>
+<div class="kpis" id="kpis"></div>
+<h3>Task success and ease</h3>
+<div id="bars"></div>
+<h3 style="margin-top:18px">Sessions</h3>
+<div class="scroll"><table id="tbl"></table></div>
+<div class="bar" style="margin-top:14px"><button class="b sm" id="csv">Download CSV</button><button class="b sm alt" id="copy">Copy as CSV</button><button class="b sm alt" id="wipe">Delete all sessions</button></div>
+<p class="note" id="msg" role="status"></p>
+<p class="note">Measures: task success rate, Single Ease Question per task (SEQ, 1 to 7), UMUX-Lite score (0 to 100, from two standard items), preferred way to ask.</p>
+</section>
+</main>
+
+<script>
+{
+const TASKS=[
+ ["First contact","You are standing at a Pfand machine and see the yellow sticker. Open the help and switch it to the language you are most comfortable with.","Reaches the start page in their chosen language."],
+ ["Ask by voice","Ask the app, by speaking: where can you return a glass beer bottle near here?","Sees the result for the beer bottle and at least one store."],
+ ["Check an item","You have an empty juice carton. Find out if it has Pfand and what to do with it.","Finds “no Pfand” and the yellow bin."],
+ ["Bottle rejected","Your plastic bottle just came back out of the machine. Find out why and what you can do.","Opens the rejection help and names one reason and one action."],
+ ["Receipt","The machine printed a receipt. Find out where and for how long you can use it.","Says: only in this store, valid for 3 years."]];
+const POST=[["umux1","This prototype does what I need to return my Pfand."],["umux2","This prototype is easy to use."],["lang","I understood the answers in my language."],["voice","Asking by voice felt natural."]];
+const KEY='pfandAngelTest';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const scale=(name,left='Very difficult',right='Very easy')=>`<div class="scale" role="radiogroup"><span>${left}</span>${[1,2,3,4,5,6,7].map(v=>`<label>${v}<input type="radio" name="${name}" value="${v}" aria-label="${v}"></label>`).join('')}<span>${right}</span></div>`;
+
+$('tasklist').innerHTML=TASKS.map(t=>`<li><b>${esc(t[0])}.</b> “${esc(t[1])}” <span class="hint">Success: ${esc(t[2])}</span></li>`).join('');
+$('tasks').innerHTML=TASKS.map((t,i)=>`<fieldset class="task"><legend>Task ${i+1}: ${esc(t[0])}</legend><div class="say">“${esc(t[1])}”</div><p class="note" style="margin:0">Success: ${esc(t[2])}</p>
+ <div class="q">Result</div><div class="opts" data-name="t${i}_res" data-opts="Success|With help|Failed"></div>
+ <div class="q">Time</div><div class="timer"><output id="tm${i}">0 s</output><button type="button" class="b sm" data-t="${i}">Start</button><input type="hidden" name="t${i}_sec" id="sec${i}" value=""></div>
+ <div class="q">“How easy or difficult was this task?”</div>${scale('t'+i+'_seq')}
+ <label class="q" for="t${i}_note">Notes</label><textarea id="t${i}_note" name="t${i}_note"></textarea></fieldset>`).join('');
+$('post').innerHTML=POST.map(([k,q])=>`<div class="q">${esc(q)}</div>${scale(k,'Disagree','Agree')}`).join('');
+document.querySelectorAll('.opts').forEach(d=>{d.setAttribute('role','radiogroup');d.innerHTML=d.dataset.opts.split('|').map(o=>`<label><input type="radio" name="${d.dataset.name}" value="${esc(o)}">${esc(o)}</label>`).join('')});
+
+// timers
+const run={};
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{
+ const i=b.dataset.t;
+ if(run[i]){clearInterval(run[i].iv);const s=Math.round((Date.now()-run[i].t0)/1000);$('sec'+i).value=s;$('tm'+i).textContent=s+' s';delete run[i];b.textContent='Restart';return;}
+ const t0=Date.now();run[i]={t0,iv:setInterval(()=>{$('tm'+i).textContent=Math.round((Date.now()-t0)/1000)+' s'},500)};b.textContent='Stop';
+}));
+
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return mem}};
+let mem=[];
+const store=a=>{mem=a;try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+
+const COLS=['saved','pid','country','lang','months','german','used','device',...TASKS.flatMap((_,i)=>[`t${i}_res`,`t${i}_sec`,`t${i}_seq`,`t${i}_note`]),...POST.map(p=>p[0]),'pref','scan','confusing','change','obs'];
+$('f').addEventListener('submit',e=>{
+ e.preventDefault();
+ Object.keys(run).forEach(i=>document.querySelector(`[data-t="${i}"]`).click());
+ const fd=new FormData(e.target),r={saved:new Date().toLocaleString()};
+ COLS.slice(1).forEach(c=>r[c]=fd.get(c)??'');
+ const all=load();all.push(r);store(all);
+ $('saved').hidden=false;$('saved').textContent=`Saved ${r.pid||'participant'}. ${all.length} session(s) in total.`;
+ e.target.reset();resetTimers();show();
+ document.getElementById('results').scrollIntoView({behavior:'smooth'});
+});
+$('f').addEventListener('reset',()=>setTimeout(resetTimers));
+function resetTimers(){Object.keys(run).forEach(i=>{clearInterval(run[i].iv);delete run[i]});TASKS.forEach((_,i)=>{$('tm'+i).textContent='0 s';$('sec'+i).value='';document.querySelector(`[data-t="${i}"]`).textContent='Start'})}
+
+const avg=a=>{const n=a.map(Number).filter(x=>x>0);return n.length?n.reduce((s,x)=>s+x,0)/n.length:null};
+const fmt=(v,d=1)=>v==null?'–':v.toFixed(d);
+function show(){
+ const all=load(),n=all.length;
+ $('rlead').textContent=n?`${n} session(s) saved in this browser.`:'No sessions saved yet.';
+ const succ=all.length?all.flatMap(r=>TASKS.map((_,i)=>r[`t${i}_res`])).filter(Boolean):[];
+ const sr=succ.length?succ.filter(x=>x==='Success').length/succ.length*100:null;
+ const us=all.filter(r=>r.umux1&&r.umux2).map(r=>((r.umux1-1)+(r.umux2-1))/12*100);const umux=us.length?us.reduce((a,b)=>a+b,0)/us.length:null;
+ const pref={};all.forEach(r=>{if(r.pref)pref[r.pref]=(pref[r.pref]||0)+1});
+ const top=Object.entries(pref).sort((a,b)=>b[1]-a[1])[0];
+ $('kpis').innerHTML=[[n,'participants'],[sr==null?'–':Math.round(sr)+'%','tasks solved alone'],[fmt(umux,0),'UMUX-Lite (0 to 100)'],[top?esc(top[0]):'–','preferred way to ask']].map(([v,l])=>`<div><b>${v}</b>${l}</div>`).join('');
+ $('bars').innerHTML=TASKS.map((t,i)=>{const rs=all.map(r=>r[`t${i}_res`]).filter(Boolean);const p=rs.length?rs.filter(x=>x==='Success').length/rs.length*100:0;const s=avg(all.map(r=>r[`t${i}_seq`]));
+  return `<div class="row"><span>${i+1} ${esc(t[0])}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span>${rs.length?Math.round(p)+'%':'–'}</span></div><div class="row" style="margin-top:-2px"><span class="hint">ease (SEQ)</span><div class="track"><div class="fill" style="width:${s?s/7*100:0}%;background:var(--sun)"></div></div><span>${fmt(s)}</span></div>`}).join('');
+ const head=['Code','Country','German','Results T1 to T5','SEQ','UMUX','Prefers','Change'];
+ $('tbl').innerHTML=`<tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>`+all.map(r=>`<tr><td>${esc(r.pid)}</td><td>${esc(r.country)}</td><td>${esc(r.german)}</td><td>${TASKS.map((_,i)=>esc({'Success':'ok','With help':'help','Failed':'failed'}[r[`t${i}_res`]]||'–')).join(', ')}</td><td>${TASKS.map((_,i)=>esc(r[`t${i}_seq`]||'–')).join(' ')}</td><td>${r.umux1&&r.umux2?Math.round(((r.umux1-1)+(r.umux2-1))/12*100):'–'}</td><td>${esc(r.pref)}</td><td>${esc(r.change)}</td></tr>`).join('');
+}
+const csv=()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return [COLS.join(','),...load().map(r=>COLS.map(c=>q(r[c])).join(','))].join('\n')};
+$('csv').addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='pfand-angel-user-test.csv';document.body.appendChild(a);a.click();a.remove();$('msg').textContent='CSV downloaded.';}catch(e){$('msg').textContent='Download is blocked here. Use Copy as CSV.'}});
+$('copy').addEventListener('click',()=>{try{navigator.clipboard.writeText(csv()).then(()=>$('msg').textContent='CSV copied. Paste it into Excel or Google Sheets.',()=>$('msg').textContent='Copy was blocked by the browser.')}catch(e){$('msg').textContent='Copy was blocked by the browser.'}});
+let armed=false;
+$('wipe').addEventListener('click',e=>{if(!armed){armed=true;e.target.textContent='Click again to delete all';setTimeout(()=>{armed=false;e.target.textContent='Delete all sessions'},4000);return;}store([]);armed=false;e.target.textContent='Delete all sessions';show();$('msg').textContent='All sessions deleted.'});
+show();
+}
+</script>
+</body>
+</html>
